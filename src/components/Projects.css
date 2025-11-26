@@ -1,0 +1,394 @@
+.featured-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.featured-project {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  position: relative;
+}
+
+.project-image {
+  grid-area: 1 / 1 / -1 / 8;
+  position: relative;
+  z-index: 1;
+}
+
+.featured-project.right .project-image {
+  grid-area: 1 / 6 / -1 / -1;
+}
+
+.project-image a {
+  display: block;
+  position: relative;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--border-radius);
+  filter: grayscale(100%) contrast(1);
+  transition: var(--transition);
+}
+
+.project-image a:hover img {
+  filter: grayscale(0%) contrast(1);
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--accent-color);
+  mix-blend-mode: multiply;
+  transition: var(--transition);
+}
+
+.project-image a:hover .image-overlay {
+  opacity: 0;
+}
+
+.project-content {
+  grid-area: 1 / 5 / -1 / -1;
+  position: relative;
+  z-index: 2;
+  text-align: right;
+}
+
+.featured-project.right .project-content {
+  grid-area: 1 / 1 / -1 / 9;
+  text-align: left;
+}
+
+.project-overline {
+  color: var(--accent-color);
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.project-title {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.project-title a {
+  color: var(--white);
+  transition: var(--transition);
+}
+
+.project-title a:hover {
+  color: var(--accent-color);
+}
+
+.project-description {
+  background-color: var(--secondary-color);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 15px;
+}
+
+.featured-project.right .project-description {
+  text-align: left;
+}
+
+.project-description p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.project-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 15px;
+  list-style: none;
+  margin-bottom: 10px;
+}
+
+.featured-project.right .project-tech-list {
+  justify-content: flex-start;
+}
+
+.project-tech-list li {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.project-links {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.featured-project.right .project-links {
+  justify-content: flex-start;
+}
+
+.project-links a {
+  color: var(--accent-secondary);
+  opacity: 0.8;
+  transition: var(--transition);
+}
+
+.project-links a:hover {
+  color: var(--accent-secondary);
+  opacity: 1;
+  transform: translateY(-3px) scale(1.2);
+}
+
+.other-projects-heading {
+  text-align: center;
+  margin: 50px 0 35px;
+  font-size: 28px;
+  color: var(--white);
+}
+
+.other-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background-color: var(--secondary-color);
+  padding: 30px;
+  border-radius: var(--border-radius);
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px -15px rgba(100, 233, 255, 0.35), inset 0 0 25px rgba(100, 233, 255, 0.08);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-header svg {
+  color: var(--accent-secondary);
+  opacity: 0.8;
+  transition: all 0.15s ease;
+}
+
+.project-card:hover .card-header svg {
+  transform: scale(1.15);
+  opacity: 1;
+}
+
+.card-links {
+  display: flex;
+  gap: 15px;
+}
+
+.card-links a {
+  color: var(--accent-secondary);
+  opacity: 0.8;
+  transition: all 0.15s ease;
+}
+
+.card-links a:hover {
+  color: var(--accent-secondary);
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.card-title {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: var(--white);
+}
+
+.card-description {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  flex-grow: 1;
+  margin-bottom: 20px;
+}
+
+.card-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+.card-tech-list li {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .featured-projects {
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .featured-project,
+  .featured-project.right {
+    display: block;
+  }
+
+  .project-image {
+    opacity: 0.15;
+  }
+
+  .project-content,
+  .featured-project.right .project-content {
+    grid-area: unset;
+    text-align: left;
+    padding: 35px 25px;
+  }
+
+  .project-overline {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .project-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .project-description {
+    background-color: transparent;
+    padding: 18px 0;
+    box-shadow: none;
+  }
+
+  .project-description p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .project-tech-list,
+  .featured-project.right .project-tech-list {
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .project-tech-list li {
+    font-size: 13px;
+  }
+
+  .project-links,
+  .featured-project.right .project-links {
+    justify-content: flex-start;
+  }
+
+  .other-projects-heading {
+    margin: 50px 0 35px;
+    font-size: 26px;
+  }
+
+  .other-projects {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .card-header {
+    margin-bottom: 18px;
+  }
+
+  .card-title {
+    font-size: 19px;
+    margin-bottom: 12px;
+  }
+
+  .card-description {
+    font-size: 15px;
+    margin-bottom: 18px;
+    line-height: 1.7;
+  }
+
+  .card-tech-list {
+    gap: 10px;
+  }
+
+  .card-tech-list li {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .featured-projects {
+    gap: 50px;
+  }
+
+  .project-content,
+  .featured-project.right .project-content {
+    padding: 28px 20px;
+  }
+
+  .project-overline {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .project-title {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .project-description {
+    padding: 15px 0;
+  }
+
+  .project-description p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .project-tech-list,
+  .featured-project.right .project-tech-list {
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .project-tech-list li {
+    font-size: 12px;
+  }
+
+  .other-projects {
+    gap: 20px;
+  }
+
+  .project-card {
+    padding: 24px 20px;
+  }
+
+  .card-title {
+    font-size: 18px;
+  }
+
+  .card-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .card-tech-list li {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,118 @@
+.skills-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.skill-category {
+  width: 100%;
+  background-color: var(--secondary-color);
+  padding: 25px 30px;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  border-left: 3px solid rgba(100, 233, 255, 0.5);
+}
+
+.skill-category:hover {
+  transform: translateX(5px);
+  box-shadow: 0 10px 30px -15px rgba(100, 233, 255, 0.3), inset 0 0 20px rgba(100, 233, 255, 0.08);
+  border-left-color: var(--accent-color);
+}
+
+.category-title {
+  font-size: 16px;
+  color: var(--accent-color);
+  margin-bottom: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-title::before {
+  content: '▸';
+  font-size: 20px;
+  color: var(--accent-color);
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: rgba(100, 233, 255, 0.1);
+  color: var(--text-primary);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(100, 233, 255, 0.25);
+  transition: all 0.15s ease;
+  cursor: default;
+}
+
+.skill-tag:hover {
+  background-color: rgba(100, 233, 255, 0.2);
+  border-color: var(--accent-color);
+  color: var(--white);
+  box-shadow: 0 4px 8px rgba(100, 233, 255, 0.25), inset 0 0 10px rgba(100, 233, 255, 0.05);
+}
+
+@media (max-width: 768px) {
+  .skills-container {
+    gap: 24px;
+  }
+
+  .skill-category {
+    padding: 24px 22px;
+  }
+
+  .category-title {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .category-title::before {
+    font-size: 18px;
+  }
+
+  .skills-tags {
+    gap: 10px;
+  }
+
+  .skill-tag {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-container {
+    gap: 20px;
+  }
+
+  .skill-category {
+    padding: 20px 18px;
+  }
+
+  .category-title {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .skills-tags {
+    gap: 8px;
+  }
+
+  .skill-tag {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
